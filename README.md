@@ -30,6 +30,44 @@ This style of game has piqued the interest of many players, including those that
 
 These games also feature their own special game-modes that are more unique to their own universe.
 
+# How it works
+
+A static site in plain HTML, CSS and JavaScript. There is no framework, build step or backend, so opening `index.html` is enough to run it.
+
+#### Game modes
+- **Weakness**: guess the Persona from its Arcana and elemental affinities
+	- **Daily**: one shared Persona per calendar day
+	- **Endless**: a new random Persona each round
+- **Outline** and **Quote**: planned
+
+#### Guess evaluation
+Each guess is compared with the hidden Persona, one attribute at a time. Every attribute resolves to one of three states:
+
+| Tile | Meaning |
+| --- | --- |
+| Green | Same value |
+| Yellow | Both null, repel or drain the element, but not in the same way |
+| Grey | Different value |
+
+A round is won when every attribute matches. Some Personas share an identical profile, so any of them is accepted as the answer.
+
+#### Persona selection
+Daily mode needs no server. The roster is shuffled with a fixed seed and indexed by the local date, so every player gets the same result and nothing repeats until the roster runs out. Endless mode picks at random and avoids immediate repeats.
+
+#### Input and state
+- Names are normalised before matching, so case, accents and punctuation don't matter
+- Suggestions work with both mouse and keyboard
+- Daily progress is kept in the browser's local storage and expires with the day
+
+#### Structure
+| File | Role |
+| --- | --- |
+| `index.html` | Main menu |
+| `weakness.html` | Weakness mode, daily and endless |
+| `script.js` | Game logic and rendering |
+| `style.css` | Styling for both pages |
+| `PersonaDataRoyal.js` | Persona dataset |
+
 # Conditions
 - Box for each element
 	- Feedback box for every element upon guessing
@@ -38,7 +76,7 @@ These games also feature their own special game-modes that are more unique to th
   
 ![Suggestion box](https://github.com/user-attachments/assets/1fe6231a-c45d-4155-9683-344c247ce3e4)
 
-- Small picture of each Persona
+- Small picture of each Persona (not added yet)
 
 # Development
 #### First Design
@@ -53,8 +91,29 @@ First UI, designed for guessing specifically weaknesses of the given Persona. It
 - Does not meet the conditions for how the gameplay should be (due to a miscommunication problem on my behalf)
 - UI is not intuitive, does not make sense at first glance
 
-*Currently waiting for a new graphic while working on the functionality*
+#### Second Design
+Moved to the guess-and-compare format, with a row of elements and an input box. This stage settled the core loop: pick a Persona, compare affinities, return feedback.
 
-#### Current state as of 10.09.2025
-<img width="1915" height="1023" alt="image" src="https://github.com/user-attachments/assets/98f2dc0d-564e-445a-a81c-b8663639e0f2" />
+<img width="1915" height="1023" alt="Second design, with a row of element boxes under a guess input" src="https://github.com/user-attachments/assets/98f2dc0d-564e-445a-a81c-b8663639e0f2" />
 
+#### Third Design
+The interface was rebuilt around Persona 5's black and red style. An ornate Velvet Room theme was tried first and dropped for something simpler. The layout then went through several rounds of artwork, colour and spacing changes.
+
+On the logic side:
+- Invalid and differently formatted names are handled
+- Feedback moved from plain text to colour-coded tiles
+- Arcana was added to separate Personas with matching affinities
+- Weakness was split into daily and endless modes
+- The layout adapts to phones and tablets
+
+#### Current state as of 18.12.2026
+![Main menu, with dialogue boxes leading to each game mode](docs/main-menu.png)
+![Weakness mode, with colour-coded guesses and name suggestions](docs/weakness.png)
+
+#### Next steps
+- Outline mode
+- Quote mode
+- Small picture of each Persona
+
+# Credits
+Persona data comes from [persona5_calculator](https://github.com/chinhodado/persona5_calculator). This is an unofficial fan project. Persona 5 and its characters belong to ATLUS and SEGA.

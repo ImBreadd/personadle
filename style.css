@@ -1,63 +1,235 @@
 :root{
-    --space-colonization: #15155b;
-    --intergalactic-highway: #243c84;
-    --intergalactic-highway-lighter: #272e7d;
-    --deepsea-kraken: #151da6;
-    --royal-night: #28258d;
-    --gold: #d4af37;
+    color-scheme: dark;
+    --black: #0d0d0d;
+    --red: #d8000f;
+    --white: #fff;
+    --grey: #9a9a9a;
+    --display: Anton, Impact, "Arial Narrow", sans-serif;
 }
+
+*, *::before, *::after{ box-sizing: border-box; }
+[hidden]{ display: none !important; }
 
 body{
-    margin: 5rem 5rem;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--space-colonization);
-
-    text-align: center;
-    font-family: Arsenal;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    font: 500 17px/1.4 Barlow, Arial, sans-serif;
 }
-.game-window{
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    align-items: center;
+h1{ margin: 0; font: 400 1rem/1 var(--display); }
+a{ color: inherit; }
+:focus-visible{ outline: 3px solid var(--white); outline-offset: 3px; }
+
+/* ---------- Artwork ---------- */
+
+body{ position: relative; }
+main{ position: relative; z-index: 1; }
+
+/* Star on the buttons and the selected tab */
+.tabs a[aria-current]::before, .primary::before{
+    content: "";
+    flex: none;
+    width: 1.3em;
+    height: 1.3em;
+    background: url("images/star.png") center / contain no-repeat;
 }
 
-.title-section{
+.tabs a::before, .primary::before{ transition: rotate .2s ease-out, scale .2s ease-out; }
+.tabs a:hover::before, .primary:hover::before{ rotate: 20deg; }
+.tabs a:active::before, .primary:active::before{ rotate: 72deg; scale: 1.35; }
+
+@media (prefers-reduced-motion: reduce){
+    .mode, .tabs a::before, .primary::before{ transition: none; }
+}
+
+/* ---------- Main page ---------- */
+
+/* Ren stands in the bottom right corner, and the dialogue boxes come off him */
+.home{
+    --ren-height: 90vh;
+    --ren-width: calc(var(--ren-height) * .6316);
+    --box: min(760px, 80vh, calc(100vw - var(--ren-width) * .9 - 24px));
+    background: var(--red);
+}
+.home::before{
+    content: "";
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: var(--ren-width);
+    height: var(--ren-height);
+    background: url("images/ren.webp") right bottom / contain no-repeat;
+}
+.home main{
+    display: grid;
     align-content: center;
-
-}
-h1{
-    font-weight: 900;
-    color: var(--gold);
-    font-size: 60px;
-    text-transform: uppercase;
+    justify-content: end;
+    min-height: 100vh;
+    /* The tails end at the edge of his hair */
+    padding: 10vh calc(var(--ren-width) * .9) 0 0;
 }
 
-.display-box{
+.mode{
+    position: relative;
+    isolation: isolate;
     display: flex;
-    flex-direction: row;
-    gap: 10px;
-    padding: 20px;
-    justify-content: space-around;
-    width: 70%;
+    align-items: center;
+    gap: .4em;
+    width: var(--box);
+    aspect-ratio: 1223 / 344;
+    /* Keeps the text inside the black part of the picture */
+    padding: 4.5% 16% 0 25%;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: 400 calc(var(--box) * .085)/1.1 var(--display);
+    text-align: left;
+    text-decoration: none;
+    transition: scale .2s ease-out;
+}
+/* The picture's tail is on the left, so it is mirrored to point at Ren */
+.mode::before{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("images/dialogue.png") center / 100% 100%;
+    transform: scaleX(-1);
+}
+.mode:nth-child(1){ rotate: 7deg; }
+.mode:nth-child(3){ rotate: -7deg; }
+a.mode:hover, a.mode:focus-visible{ scale: 1.05; }
+.mode:disabled{ color: var(--grey); cursor: not-allowed; }
+.mode:disabled::before{ filter: brightness(.6); }
+.mode small{ font: 500 max(.36em, 12px)/1 Barlow, Arial, sans-serif; }
+
+/* Upright screens: the boxes sit above Ren and point down to him */
+@media (max-aspect-ratio: 1/1){
+    .home{ --ren-height: 45vh; --box: min(92vw, 56vh); }
+    .home main{ align-content: end; padding: 0 4vw calc(var(--ren-height) - 1vh) 0; }
+    .mode:nth-child(1){ rotate: 4deg; }
+    .mode:nth-child(2){ rotate: 6deg; }
+    .mode:nth-child(3){ rotate: 8deg; }
 }
 
-.display-box div{
-    padding: 10px;
-    background-color: var(--intergalactic-highway-lighter);
-    border: 1px solid var(--intergalactic-highway);
-    text-align: center;
-    color: white;
+/* ---------- Weakness ---------- */
+
+.game main{ max-width: 1160px; margin: 0 auto; padding: clamp(24px, 7vh, 72px) 20px calc(var(--joker) * .45 + 32px); }
+/* The board keeps space free below it, so a long list of guesses never covers Joker */
+.game{ --joker: min(580px, 85vw); }
+.joker{
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    width: var(--joker);
+    height: auto;
+    /* Turns every colour in the picture into one flat red, matching --red */
+    filter: brightness(0) invert(.5) sepia(1) saturate(100) brightness(.847);
+}
+
+.game h1{ font-size: clamp(3rem, 8vw, 4.6rem); text-align: center; transform: skewX(-12deg); }
+.back{ font-weight: 700; text-underline-offset: 4px; }
+.back:hover{ text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+
+.tabs{ display: flex; justify-content: center; gap: 8px; margin: 20px 0 32px; }
+.tabs a{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 24px 10px;
+    background: #1f1f1f;
+    font: 400 1.2rem/1.2 var(--display);
+    text-decoration: none;
+    transform: skewX(-12deg);
+}
+.tabs a:hover{ background: #383838; }
+.tabs a[aria-current]{ background: var(--red); }
+
+form{ max-width: 480px; margin: 0 auto; }
+.guess-row{ display: flex; gap: 8px; }
+.combobox{ position: relative; flex: 1; min-width: 0; }
+#guess-input{
     width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 0;
+    background: var(--white);
+    color: var(--black);
+    font: inherit;
+    font-size: 1.1rem;
+}
+#guess-input::placeholder{ color: #666; opacity: 1; }
+#guess-input:focus-visible{ outline-color: var(--red); outline-offset: 0; }
 
+.primary{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 50px;
+    padding: 0 18px;
+    border: 0;
+    background: var(--red);
+    color: var(--white);
+    font: 400 1.2rem/1 var(--display);
+    cursor: pointer;
+}
+.primary:hover{ background: #b0000c; }
+
+#suggestions{
+    position: absolute;
+    z-index: 1;
+    inset: calc(100% + 4px) 0 auto;
+    max-height: 280px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--white);
+    color: var(--black);
+    color-scheme: light;
+}
+#suggestions li{ padding: 9px 14px; cursor: pointer; }
+#suggestions li:hover{ background: #e4e4e4; }
+#suggestions li[aria-selected="true"]{ background: var(--red); color: var(--white); }
+#message{ min-height: 1.4em; margin: 8px 0 20px; }
+
+#result{ margin-bottom: 36px; text-align: center; }
+#result p{ margin: 0 0 12px; }
+#result #result-name{ font: 400 2.4rem/1.15 var(--display); overflow-wrap: anywhere; }
+
+.board-grid{
+    display: grid;
+    grid-template-columns: minmax(110px, 1.7fr) minmax(84px, 1.25fr) repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    align-items: center;
+}
+#board-head{ font-size: .92rem; font-weight: 700; text-align: center; }
+#board-head span:first-child{ text-align: left; }
+#guesses{ margin: 0; padding: 0; list-style: none; }
+.guess{ margin-top: 6px; }
+.guess-name{ font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.tile{ display: grid; place-content: center; height: 54px; font-size: .95rem; font-weight: 700; line-height: 1.2; text-align: center; }
+.tile-type{ display: none; }
+.match{ background: #1f7a38; }
+.partial{ background: #f2c230; color: var(--black); }
+.miss{ background: #333; }
+
+.visually-hidden{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
-.comparisonResult{
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    padding: 20px;
-    justify-content: space-around;
-    width: 70%;
+/* Each guess becomes the name and Arcana, then two rows of five labelled tiles */
+@media (max-width: 920px){
+    #board-head{ display: none; }
+    .guess{ grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 20px; }
+    .guess-name{ grid-column: span 3; font-size: 1.1rem; }
+    .guess-name + .tile{ grid-column: span 2; }
+    .tile-type{ display: block; font-size: .78rem; font-weight: 500; }
 }
