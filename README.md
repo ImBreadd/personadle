@@ -116,4 +116,4 @@ On the logic side:
 - Small picture of each Persona
 
 # Credits
-Persona data comes from [persona5_calculator](https://github.com/chinhodado/persona5_calculator). This is an unofficial fan project. Persona 5 and its characters belong to ATLUS and SEGA.
+Persona data comes from [persona5_calculator](https://github.com/chinhodado/persona5_calculator). This is an unofficial fan project.
