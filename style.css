@@ -50,11 +50,12 @@ main{ position: relative; z-index: 1; }
     --ren-height: 90vh;
     --ren-width: calc(var(--ren-height) * .6316);
     --box: min(760px, 80vh, calc(100vw - var(--ren-width) * .9 - 24px));
+    min-height: 100dvh;
     background: var(--red);
 }
 .home::before{
     content: "";
-    position: fixed;
+    position: absolute;
     right: 0;
     bottom: 0;
     width: var(--ren-width);
@@ -66,6 +67,7 @@ main{ position: relative; z-index: 1; }
     align-content: center;
     justify-content: end;
     min-height: 100vh;
+    min-height: 100dvh;
     /* The tails end at the edge of his hair */
     padding: 10vh calc(var(--ren-width) * .9) 0 0;
 }
@@ -79,7 +81,7 @@ main{ position: relative; z-index: 1; }
     width: var(--box);
     aspect-ratio: 1223 / 344;
     /* Keeps the text inside the black part of the picture */
-    padding: 4.5% 16% 0 25%;
+    padding: calc(var(--box) * .045) calc(var(--box) * .16) 0 calc(var(--box) * .25);
     border: 0;
     background: none;
     color: var(--white);
@@ -104,13 +106,26 @@ a.mode:hover, a.mode:focus-visible{ scale: 1.05; }
 .mode:disabled::before{ filter: brightness(.6); }
 .mode small{ font: 500 max(.36em, 12px)/1 Barlow, Arial, sans-serif; }
 
-/* Upright screens: the boxes sit above Ren and point down to him */
+/* Upright screens: the boxes fan out from Ren's head. Everything is measured in --u from the
+   bottom right corner, so the tails keep touching his hair at any size. */
 @media (max-aspect-ratio: 1/1){
-    .home{ --ren-height: 45vh; --box: min(92vw, 56vh); }
-    .home main{ align-content: end; padding: 0 4vw calc(var(--ren-height) - 1vh) 0; }
-    .mode:nth-child(1){ rotate: 4deg; }
-    .mode:nth-child(2){ rotate: 6deg; }
-    .mode:nth-child(3){ rotate: 8deg; }
+    .home{
+        --u: min(1vw, .76vh);
+        --ren-height: calc(var(--u) * 91.8);
+        --box: calc(var(--u) * 49);
+    }
+    .home main{ display: block; padding: 0; }
+    .mode{
+        position: absolute;
+        padding-right: 0;
+        font-size: calc(var(--box) * .1);
+        transform-origin: 100% 50%;
+    }
+    .mode:nth-child(1){ right: calc(var(--u) * 31.3); bottom: calc(var(--u) * 83.9); rotate: 28deg; }
+    .mode:nth-child(2){ right: calc(var(--u) * 46.7); bottom: calc(var(--u) * 71); rotate: 12deg; }
+    .mode:nth-child(3){ right: calc(var(--u) * 48.7); bottom: calc(var(--u) * 54.4); rotate: 0deg; }
+    /* No room for "Coming soon" here. The grey shows it, and screen readers still read it. */
+    .mode small{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* ---------- Weakness ---------- */
